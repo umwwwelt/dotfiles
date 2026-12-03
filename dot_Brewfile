@@ -29,6 +29,7 @@ cask "anomalyco/tap/hex"
 
 # Browser
 cask "brave-browser"
+cask "thebrowsercompany-dia"
 
 # Code 
 brew "fnm"
