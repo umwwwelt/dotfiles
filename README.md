@@ -29,6 +29,9 @@ echo /opt/homebrew/bin/fish | sudo tee -a /etc/shells
 # Changer le shell par défaut :
 chsh -s /opt/homebrew/bin/fish
 
+# MAJ auto au login (chezmoi update, brew bundle, brew upgrade), log dans ~/Library/Logs/dotfiles-update.log
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/local.dotfiles-update.plist
+
 # Helix (forked)
 git clone git@github.com:gj1118/helix.git ~/code/helix
 

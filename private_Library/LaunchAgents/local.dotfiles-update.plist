@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>Label</key>
+	<string>local.dotfiles-update</string>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PATH</key>
+		<string>/opt/homebrew/bin:/opt/homebrew/sbin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+	</dict>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/opt/homebrew/bin/fish</string>
+		<string>-c</string>
+		<!-- Attend le réseau (5 min max) : au login, il n'est souvent pas encore prêt. -->
+		<string>begin; date; for i in (seq 30); curl -sfo /dev/null -m5 https://github.com &amp;&amp; break; sleep 10; end; chezmoi update &amp;&amp; brew bundle --global &amp;&amp; brew upgrade; end &gt;&gt;$HOME/Library/Logs/dotfiles-update.log 2&gt;&amp;1</string>
+	</array>
+</dict>
+</plist>
