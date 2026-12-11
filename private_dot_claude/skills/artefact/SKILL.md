@@ -29,9 +29,9 @@ Tout artifact se construit sur la base de design maison, publiée en artifact so
   `@media (prefers-color-scheme: dark)` gardé par `:root:not([data-theme="light"])`, puis
   `:root[data-theme="dark"]`. Toute couleur doit exister sur `:root` nu.
 - Le **masthead** : `h1` serif énorme en `--lapis`, eyebrow et meta en mono.
-- La **bascule clair/sombre** : son CSS, son markup `.theme-bar` en tête de `.doc`, **et** son
-  `<script>` en fin de fichier. Les trois vont ensemble ; le style sans le script livre un
-  bouton mort.
+- La **bascule clair/sombre** et le **bouton plein écran** (`.fs-toggle`, touche F) : leur CSS,
+  leur markup `.theme-bar` en tête de `.doc`, **et** leur `<script>` en fin de fichier. Les trois
+  vont ensemble ; le style sans le script livre un bouton mort.
 
 ## Pièges
 
